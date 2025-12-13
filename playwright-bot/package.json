@@ -1,0 +1,16 @@
+
+{
+  "name": "meet-playwright-bot",
+  "version": "1.0.0",
+  "description": "Playwright bot to join Meet and stream audio to backend",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "ws": "^8.13.0",
+    "playwright": "^1.40.0",
+    "form-data": "^4.0.0",
+    "node-fetch": "^2.6.7"
+  }
+}
