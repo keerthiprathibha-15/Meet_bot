@@ -1,34 +1,27 @@
 {
    "epochs": [ {
-      "calculation_time": "13403125300720411",
-      "config_version": 0,
-      "model_version": "0",
-      "padded_top_topics_start_index": 0,
-      "taxonomy_version": 0,
-      "top_topics_and_observing_domains": [  ]
-   }, {
-      "calculation_time": "13404324852877498",
+      "calculation_time": "13415302330782988",
       "config_version": 2,
       "model_version": "5",
       "padded_top_topics_start_index": 0,
       "taxonomy_version": 2,
       "top_topics_and_observing_domains": [ {
          "hashed_domains": [  ],
-         "topic": 449
+         "topic": 541
       }, {
          "hashed_domains": [  ],
-         "topic": 518
+         "topic": 508
       }, {
          "hashed_domains": [  ],
-         "topic": 315
+         "topic": 128
       }, {
          "hashed_domains": [  ],
-         "topic": 496
+         "topic": 369
       }, {
          "hashed_domains": [  ],
-         "topic": 480
+         "topic": 74
       } ]
    } ],
    "hex_encoded_hmac_key": "B0335A131B5E5E0F3697E0BAAA4CFA825E26E9BF54EBCF4926F9FB39F94AD8FA",
-   "next_scheduled_calculation_time": "13404929653394240"
+   "next_scheduled_calculation_time": "13415907132386617"
 }
