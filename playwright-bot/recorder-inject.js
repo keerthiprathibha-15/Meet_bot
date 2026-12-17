@@ -9,13 +9,12 @@ const { chromium } = require("playwright");
 
   console.log(`✅ Opening Google Meet: ${url}`);
 
-  // Use persistent context with a clean profile folder
   const userDataDir = "chrome-profile";
 
   const context = await chromium.launchPersistentContext(userDataDir, {
-    headless: false, // show the browser so you can see
+    headless: false, 
     args: [
-      "--use-fake-ui-for-media-stream", // auto allow mic/camera
+      "--use-fake-ui-for-media-stream", 
       "--disable-blink-features=AutomationControlled",
     ],
   });
@@ -24,7 +23,6 @@ const { chromium } = require("playwright");
   await page.goto(url, { waitUntil: "load" });
 
   try {
-    // Wait for one of the join buttons
     const joinNowBtn = page.locator('button:has-text("Join now")');
     const askToJoinBtn = page.locator('button:has-text("Ask to join")');
 
@@ -40,6 +38,4 @@ const { chromium } = require("playwright");
   } catch (err) {
     console.error("❌ Error while trying to join:", err);
   }
-
-  // Keep browser open so bot stays in the meeting
 })();

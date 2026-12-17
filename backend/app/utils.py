@@ -1,4 +1,4 @@
-# backend/app/utils.py
+
 import base64
 
 def b64_to_bytes(b64str):

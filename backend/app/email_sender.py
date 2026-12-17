@@ -3,7 +3,6 @@ from email.message import EmailMessage
 import os
 
 def send_email(recipients, subject, body):
-    """A general-purpose function to send emails."""
     host_email = os.environ.get("HOST_EMAIL")
     host_password = os.environ.get("HOST_EMAIL_APP_PASSWORD")
 
@@ -31,11 +30,9 @@ def send_email(recipients, subject, body):
         print(f"!!! EMAIL ERROR: Failed to send. Error: {e} !!!")
 
 def send_reminder_email(recipients, meeting_title, reminder_body):
-    """Sends a pre-formatted reminder email."""
     send_email(recipients, f"Reminder: {meeting_title}", reminder_body)
 
 def send_summary_to_host(summary_text):
-    """Sends the meeting summary only to the host."""
     host_email = os.environ.get("HOST_EMAIL")
     if host_email:
         subject = "Your Meeting Summary is Ready"
@@ -47,7 +44,6 @@ from email.message import EmailMessage
 import os
 
 def send_email(recipients, subject, body):
-    """A general-purpose function to send emails."""
     host_email = os.environ.get("HOST_EMAIL")
     host_password = os.environ.get("HOST_EMAIL_APP_PASSWORD")
 
@@ -75,11 +71,11 @@ def send_email(recipients, subject, body):
         print(f"!!! EMAIL ERROR: Failed to send. Error: {e} !!!")
 
 def send_reminder_email(recipients, meeting_title, reminder_body):
-    """Sends a pre-formatted reminder email."""
+    
     send_email(recipients, f"Reminder: {meeting_title}", reminder_body)
 
 def send_summary_to_host(summary_text):
-    """Sends the meeting summary only to the host."""
+
     host_email = os.environ.get("HOST_EMAIL")
     if host_email:
         subject = "Your Meeting Summary is Ready"

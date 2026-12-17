@@ -3,23 +3,22 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from datetime import datetime, timezone, timedelta
 
-# --- Google API Setup ---
+
 TOKEN_PATH = os.environ.get("GOOGLE_TOKEN_PATH", "credentials/token.json")
-# This now includes all permissions needed for reading and writing events.
+
 SCOPES = [
     'https://www.googleapis.com/auth/calendar.events', 
     'https://www.googleapis.com/auth/calendar.readonly'
 ]
 
 def load_credentials():
-    """Loads Google credentials from the token file."""
     if not os.path.exists(TOKEN_PATH):
         print("!!! Google Auth Error: Token file not found. Please run oauth_create_token.py first. !!!")
         return None
     return Credentials.from_authorized_user_file(TOKEN_PATH, SCOPES)
 
 def get_upcoming_events():
-    """Fetches upcoming events from the user's primary calendar for the next 7 days."""
+    
     creds = load_credentials()
     if not creds: return []
     try:
@@ -38,7 +37,7 @@ def get_upcoming_events():
         return []
 
 def get_event_rsvps(event_id):
-    """Gets the latest RSVP status for all attendees of a specific event."""
+    
     creds = load_credentials()
     if not creds: return []
     try:
@@ -48,13 +47,9 @@ def get_event_rsvps(event_id):
     except Exception as e:
         print(f"!!! Google API Error (Read): Failed to fetch RSVP status for event {event_id}: {e} !!!")
         return []
-
-# --- THIS IS THE MISSING FUNCTION ---
+    
 def create_calendar_event_if_needed(analysis_result):
-    """
-    Creates Google Calendar events based on the deadlines extracted by the LLM.
-    This is the "tool" that was missing.
-    """
+    
     creds = load_credentials()
     if not creds: return []
         

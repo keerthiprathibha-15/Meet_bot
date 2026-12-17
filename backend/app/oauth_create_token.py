@@ -3,7 +3,7 @@ load_dotenv()
 import os
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-# MODIFIED: Only readonly scope is needed now for the autonomous agent.
+
 SCOPES = ['https://www.googleapis.com/auth/calendar.readonly']
 CLIENT_SECRETS_PATH = os.environ.get("GOOGLE_CLIENT_SECRETS_PATH", "credentials/credentials.json")
 TOKEN_PATH = os.environ.get("GOOGLE_TOKEN_PATH", "credentials/token.json")

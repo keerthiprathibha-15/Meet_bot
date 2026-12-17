@@ -1,13 +1,13 @@
 import sqlite3
 from pathlib import Path
 
-# --- Database Setup ---
+
 DB_PATH = Path(__file__).parent.parent / "meetings.db"
 CONN = sqlite3.connect(DB_PATH, check_same_thread=False)
 CURSOR = CONN.cursor()
 
 def setup_database():
-    """Creates the necessary tables for the agent's memory."""
+    
     CURSOR.execute('''
         CREATE TABLE IF NOT EXISTS meetings (
             event_id TEXT PRIMARY KEY,
@@ -48,7 +48,6 @@ def update_attendee_status(event_id, email, status):
     print(f"AGENT MEMORY: Updated status for {email} to '{status}'.")
 
 def get_pending_and_declined_attendees(event_id):
-    """Gets attendees who haven't responded or have declined."""
     CURSOR.execute("SELECT email FROM attendees WHERE event_id = ? AND (status = 'needsAction' OR status = 'declined')", (event_id,))
     return [row[0] for row in CURSOR.fetchall()]
 

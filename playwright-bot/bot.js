@@ -4,19 +4,14 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 
-// --- CONFIGURATION ---
-// The bot will now read the duration from the command line.
-// This is just a fallback in case it's not provided.
+
 const FALLBACK_DURATION_MINUTES = 60; 
 
-// process.argv[2] is the meet_url
-// process.argv[3] will be our new duration argument
 if (process.argv.length < 3) {
   console.error('Usage: node bot.js <meet_url> [duration_in_minutes]');
   process.exit(1);
 }
 const MEET_URL = process.argv[2];
-// Use the provided duration, or the fallback if it's missing.
 const meetingDurationMinutes = parseInt(process.argv[3], 10) || FALLBACK_DURATION_MINUTES;
 
 const BACKEND_WS = process.env.BACKEND_WS || 'ws://localhost:8000/ws-audio';
@@ -36,7 +31,7 @@ const BACKEND_WS = process.env.BACKEND_WS || 'ws://localhost:8000/ws-audio';
     const context = await chromium.launchPersistentContext(userDataDir, launchOptions);
     const page = await context.newPage();
     
-    // ... (WebSocket, exposeFunction, and other setup remains the same) ...
+  
     const ws = new WebSocket(BACKEND_WS);
     ws.on('open', () => console.log('Connected to backend WS.'));
     ws.on('close', () => console.log('WS closed.'));
@@ -59,7 +54,7 @@ const BACKEND_WS = process.env.BACKEND_WS || 'ws://localhost:8000/ws-audio';
       console.warn('Could not auto-join meeting. The bot may be waiting for host approval.');
     }
     
-    // ... (Recorder injection logic remains the same) ...
+
     await page.evaluate(() => {
       (async () => {
         try {
@@ -80,13 +75,13 @@ const BACKEND_WS = process.env.BACKEND_WS || 'ws://localhost:8000/ws-audio';
 
     console.log(`Bot is running. Auto-shutdown in ${meetingDurationMinutes} minutes.`);
     
-    // --- UPDATED: AUTO-SHUTDOWN LOGIC ---
+    
     setTimeout(async () => {
       console.log(`Scheduled meeting duration of ${meetingDurationMinutes} minutes has ended. Shutting down bot.`);
       await context.close();
       ws.close();
       process.exit(0);
-    }, meetingDurationMinutes * 60 * 1000); // Convert minutes to milliseconds
+    }, meetingDurationMinutes * 60 * 1000); 
 
   } catch (err) {
     console.error('Fatal error in bot:', err);

@@ -2,7 +2,7 @@
 from dotenv import load_dotenv
 load_dotenv()
 
-# ALL OTHER IMPORTS GO BELOW
+
 import os
 import uuid
 import json
@@ -15,7 +15,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.date import DateTrigger
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-# Import all the agent's "hands" and "brain" modules
+
 from . import database
 from . import calendar_integration as cal
 from .email_sender import send_reminder_email, send_summary_to_host
@@ -23,21 +23,20 @@ from . import llm_processor
 from .transcriber import transcribe_webm_bytes
 from .bot_launcher import launch_bot_for_meeting
 
-# --- Main Application Setup ---
+
 app = FastAPI(title="Fully Autonomous AI Meeting Agent")
 scheduler = BackgroundScheduler(timezone=timezone.utc)
 
-# ... (Directory Setup and WebSocket endpoint remain the same) ...
+
 RECORDINGS_DIR = Path(__file__).parent.parent / "audio_recordings"
 TRANSCRIPTS_DIR = Path(__file__).parent.parent / "transcripts"
 RECORDINGS_DIR.mkdir(parents=True, exist_ok=True)
 TRANSCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
 active_recordings = {}
 
-# --- Autonomous Agent Functions ---
+
 
 def send_meeting_reminders(event_id, title):
-    """The job to send reminders to people who have not accepted."""
     print(f"\n--- REMINDER JOB TRIGGERED for meeting '{title}' ---")
     pending_attendees = database.get_pending_and_declined_attendees(event_id)
     if pending_attendees:
@@ -49,7 +48,7 @@ def send_meeting_reminders(event_id, title):
     print("--- REMINDER JOB COMPLETE ---\n")
 
 def agent_heartbeat():
-    """The main recurring task for the autonomous agent."""
+    
     print(f"\n--- AGENT HEARTBEAT [{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] ---")
     
     print("AGENT SENSE: Checking Google Calendar...")
@@ -75,7 +74,6 @@ def agent_heartbeat():
                     start_time_local = start_time_utc.astimezone(local_tz)
                     
                     if start_time_utc > datetime.now(timezone.utc):
-                        # Schedule the reminder
                         reminder_time_utc = start_time_utc - timedelta(minutes=5)
                         if reminder_time_utc > datetime.now(timezone.utc):
                             reminder_time_local = reminder_time_utc.astimezone(local_tz)
@@ -87,8 +85,6 @@ def agent_heartbeat():
                                 replace_existing=True
                             )
                             print(f"AGENT ACTION: Reminder scheduled for {reminder_time_local.strftime('%Y-%m-%d %H:%M:%S')} (Your Local Time)")
-
-                        # Schedule the bot launch
                         duration_minutes = int((datetime.fromisoformat(end_time_str) - start_time_utc).total_seconds() / 60)
                         if duration_minutes > 0:
                             scheduler.add_job(
@@ -110,7 +106,6 @@ def agent_heartbeat():
         time.sleep(1)
     print("--- HEARTBEAT COMPLETE ---\n")
 
-# --- FastAPI Server and Recorder Logic ---
 
 @app.on_event("startup")
 def startup_event():
@@ -150,14 +145,14 @@ async def websocket_endpoint(websocket: WebSocket):
         print("\nBot has left the meeting. Finalizing full analysis pipeline...")
         final_audio_path = active_recordings.pop(websocket, None)
         if final_audio_path and os.path.exists(final_audio_path):
-            # Step 1: Transcribe
+            
             full_transcript = transcribe_webm_bytes(final_audio_path)
-            # Step 2: Analyze
+            
             analysis_result = llm_processor.process_transcript_and_extract(full_transcript)
-            # Step 3: Create Calendar Events from the analysis
+            
             events_created = cal.create_calendar_event_if_needed(analysis_result)
             
-            # Step 4: Display the full analysis in the terminal
+           
             print("\n" + "✅"*15 + " --- RECORDING ANALYSIS COMPLETE --- " + "✅"*15)
             print("\n[ Meeting Summary ]")
             print(analysis_result.get("summary", "No summary generated."))
@@ -171,7 +166,7 @@ async def websocket_endpoint(websocket: WebSocket):
                 print("\n[ Google Calendar Events Created ]\nNo deadlines found to create calendar events.")
             print("\n" + "✅"*51 + "\n")
             
-            # Step 5: Email the simple summary text to the host
+            
             send_summary_to_host(analysis_result.get("summary", "No summary was generated."))
     except Exception as e:
         print(f"An unexpected error occurred in the websocket loop: {e}")
